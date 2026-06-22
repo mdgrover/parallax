@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax Scrolling Example (Adjusted Slow Scroll)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset and Font Setup */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif; /* Apply Roboto font */
+            line-height: 1.6;
+            color: #333; /* Default text color */
+            /* scroll-behavior: smooth; */ /* Consider removing if it causes jitter */
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box; /* Consistent box model */
+        }
+
+        /* Parallax Section Styling */
+        .parallax {
+            /* Background image is set per specific ID below */
+            min-height: 70vh; /* Use viewport height for responsiveness */
+
+            /* Background properties */
+            background-position: 50% 50%; /* Initial position: Center X, Center Y */
+            background-repeat: no-repeat;
+            background-size: cover;
+
+            /* Positioning and Layout */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            /* Performance hint for browsers */
+            will-change: background-position;
+            overflow: hidden; /* Prevents potential edge issues with background movement */
+        }
+
+        /* Specific background images */
+        #parallax1 {
+            background-image: url("https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80");
+        }
+        #parallax2 {
+            background-image: url("https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1888&q=80");
+        }
+        #parallax3 {
+            background-image: url("https://images.unsplash.com/photo-1487088678257-3a541e6e3922?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80");
+        }
+         #parallax4 {
+            background-image: url("https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80");
+        }
+
+        /* Content Section Styling */
+        .content {
+            padding: 60px 30px;
+            background-color: #f9f9f9;
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .content h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #222;
+        }
+        .content p {
+           margin-bottom: 1.2em;
+           font-weight: 300;
+        }
+
+        /* Optional Caption Styling */
+        .caption {
+            text-align: center;
+            color: #000;
+            z-index: 0;
+        }
+        .caption span.border {
+            background-color: rgba(255, 255, 255, 0.75);
+            color: #333;
+            padding: 18px 30px;
+            font-size: 26px;
+            letter-spacing: 6px;
+            font-weight: 400;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="parallax" id="parallax1">
+        <div class="caption">
+            <span class="border">Nature's Path</span>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>First Content Unit</h2>
+        <p>This is the first block of content. It sits between two parallax sections. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada. Nullam ac erat ante. Pellentesque eget quam id arcu eleifend pharetra. Sed id lacinia sapien. Integer nec dolor ac tellus ullamcorper pretium.</p>
+        <p>Phasellus sed efficitur mi. Sed consectetur arcu non tortor auctor, vitae euismod libero sollicitudin. Nulla facilisi. Proin dignissim, nulla non dignissim malesuada, enim elit sollicitudin turpis, eget maximus neque mauris vel quam. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec condimentum, dolor ut consequat placerat, odio libero fringilla libero, et varius arcu eros eget lectus.</p>
+    </section>
+
+    <section class="parallax" id="parallax2">
+         <div class="caption">
+            <span class="border">Urban Landscape</span>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>Second Content Unit</h2>
+        <p>Here is the second content area. Notice how the background image above seems to move slowly as you scroll past it. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+        <p>Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc accuan eget. Integer vitae justo eget magna fermentum iaculis. Curabitur massa. Donec lacinia Masi. Nulla quis tortor orci. Etiam at risus et justo dignissim congue. Donec congue lacinia dui, a porttitor lectus condimentum laoreet. Nunc eu ullamcorper orci. Quisque eget odio ac lectus vestibulum faucibus eget in metus.</p>
+    </section>
+
+    <section class="parallax" id="parallax3">
+         <div class="caption">
+            <span class="border">Abstract View</span>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>Third Content Unit</h2>
+        <p>This is the third content block, following another parallax section. Suspendisse potenti. Mauris et felis ut urna consectetur efficitur. Duis tristique, lorem vitae aliquet tristique, libero leo condimentum magna, sit amet iaculis justo odio id purus. Vestibulum condimentum ante quis lectus gravida, vel tincidunt nisl pulvinar.</p>
+        <p>Donec facilisis volutpat ligula, ac interdum nunc posuere ac. Etiam vel neque vel nunc scelerisque rhoncus. Nullam eget ligula eu libero cursus efficitur. Sed vel enim nec turpis dictum commodo. Praesent eu mi et urna consequat consequat. Duis laoreet, est nec placerat condimentum, quam nisl fringilla lorem, et commodo sapien dolor eget urna. Aliquam erat volutpat.</p>
+    </section>
+
+     <section class="parallax" id="parallax4">
+         <div class="caption">
+            <span class="border">Into The Cosmos</span>
+        </div>
+    </section>
+
+    <section class="content">
+        <h2>Fourth Content Unit</h2>
+        <p>Finally, the fourth content unit appears after the last parallax background. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+        <p>Sunt in culpa qui officia deserunt mollit anim id est laborum. Donec et odio pellentesque, vestibulum mi ut, condimentum velit. Nulla facilisi. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Fusce nec justo et arcu commodo pellentesque. Sed non risus id libero malesuada eleifend. Vivamus quis enim vitae est vehicula tincidunt.</p>
+    </section>
+
+    <script>
+        // Select all elements with the 'parallax' class
+        const parallaxElements = document.querySelectorAll('.parallax');
+
+        // Define the speed factor (adjust for desired effect, e.g., 0.3 means background moves 30% of the relative scroll speed)
+        // A higher value means the background moves faster (less parallax effect).
+        // A lower value means the background moves slower (more parallax effect).
+        const parallaxSpeed = 0.3;
+
+        // Store element offsetTop values to avoid recalculating frequently
+        // Assumes layout is static after initial load. If dynamic, recalculate offsets or use IntersectionObserver.
+        let elementData = [];
+        function cacheElementData() {
+             elementData = Array.from(parallaxElements).map(el => ({
+                element: el,
+                offsetTop: el.offsetTop,
+                offsetHeight: el.offsetHeight // Cache height too if needed
+            }));
+        }
+
+        // Function to update background positions
+        function updateParallax() {
+            // Get the current vertical scroll position of the window
+            const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+            // Loop through each cached parallax element data
+            elementData.forEach(data => {
+                const el = data.element;
+                const elTop = data.offsetTop;
+                const elHeight = data.offsetHeight; // Use cached height
+
+                // Check if the element is roughly within the viewport for performance
+                const isInView = scrollY + window.innerHeight > elTop && scrollY < elTop + elHeight;
+
+                if (isInView) {
+                    // Calculate the scroll position relative to the element's top edge
+                    const scrollRelativeToElement = scrollY - elTop;
+
+                    // Calculate the vertical offset for the background.
+                    // This offset is applied relative to the '50%' (center) position.
+                    // When scrollY == elTop, scrollRelativeToElement is 0, so offsetY is 0.
+                    // Background position will be '50% calc(50% + 0px)' = '50% 50%' (centered).
+                    const offsetY = scrollRelativeToElement * parallaxSpeed;
+
+                    // Apply the calculated offset using calc() relative to the center (50%)
+                    // background-position: horizontal vertical;
+                    el.style.backgroundPosition = `50% calc(50% + ${offsetY}px)`;
+                }
+                // Optional: If you want to reset position when completely out of view
+                // else {
+                //    el.style.backgroundPosition = `50% 50%`; // Reset to center - might cause jump on re-entry
+                // }
+            });
+        }
+
+        // --- Event Listeners ---
+
+        // Recalculate offsets on resize as element positions might change
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                cacheElementData(); // Update cached positions
+                updateParallax();   // Apply parallax based on new positions/scroll
+            }, 100); // Debounce resize handling
+        });
+
+
+        // Add scroll event listener using requestAnimationFrame for performance
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // --- Initial Setup ---
+        // Cache initial element data on load
+        cacheElementData();
+        // Initial call to set background positions correctly on page load
+        updateParallax();
+
+    </script>
+
+</body>
+</html>
